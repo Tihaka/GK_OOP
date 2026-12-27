@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="qltt-erd-rel" name="QLTTAnhNgu ERD">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Entities -->
+        <mxCell id="ct" value="ChuongTrinh&#xa;──────────&#xa;PK MaCT&#xa;TenCT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="kh" value="KhoaHoc&#xa;──────────&#xa;PK MaKH&#xa;TenKH&#xa;FK MaCT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="380" y="100" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gv" value="GiaoVien&#xa;──────────&#xa;PK MaGV&#xa;HoTen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="700" y="60" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ph" value="PhongHoc&#xa;──────────&#xa;PK MaPhong&#xa;TenPhong&#xa;SucChua" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="100" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lh" value="LopHoc&#xa;──────────&#xa;PK MaLop&#xa;TenLop&#xa;FK MaKH, MaGV, MaPhong&#xa;NgayKhaiGiang" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="680" y="310" width="220" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hv" value="HocVien&#xa;──────────&#xa;PK MaHV&#xa;HoTen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="220" y="590" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dk" value="DangKy&#xa;──────────&#xa;PK MaDK&#xa;FK MaHV, MaLop&#xa;NgayDK, HocPhiChot, Diem" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="665" y="585" width="250" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nv" value="NhanVien&#xa;──────────&#xa;PK MaNV&#xa;HoTen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="590" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pt" value="PhieuThu&#xa;──────────&#xa;PK SoPhieu&#xa;FK MaDK, MaNV&#xa;NgayThu, SoTien" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="775" width="220" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships (1-N Crow's Foot) -->
+        <mxCell id="r1" value="1..N (MaCT)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERmany;strokeWidth=1.5;" edge="1" source="ct" target="kh" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r2" value="1..N (MaKH)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERmany;strokeWidth=1.5;" edge="1" source="kh" target="lh" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r3" value="1..N (MaGV)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERmany;strokeWidth=1.5;" edge="1" source="gv" target="lh" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r4" value="1..N (MaPhong)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERmany;strokeWidth=1.5;" edge="1" source="ph" target="lh" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r5" value="1..N (MaHV)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERmany;strokeWidth=1.5;" edge="1" source="hv" target="dk" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r6" value="1..N (MaLop)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERmany;strokeWidth=1.5;" edge="1" source="lh" target="dk" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r7" value="1..N (MaDK)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERmany;strokeWidth=1.5;" edge="1" source="dk" target="pt" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r8" value="1..N (MaNV)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERmany;strokeWidth=1.5;" edge="1" source="nv" target="pt" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
